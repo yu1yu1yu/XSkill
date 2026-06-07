@@ -30,7 +30,7 @@ MAX_RETRIES = 3
 API_TIMEOUT = 60  # Timeout for embedding API requests (seconds)
 
 # Batch processing configuration
-BATCH_SIZE = 30  # Batch size for embedding generation
+BATCH_SIZE = 8  # Batch size for embedding generation (DashScope max is 10)
 
 # Retrieval configuration
 TOP_K_RETRIEVE = 3  # Default number of top experiences to retrieve

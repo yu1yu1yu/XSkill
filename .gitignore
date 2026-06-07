@@ -8,3 +8,22 @@ __pycache__/
 *$py.class
 *.so
 .Python
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temp files
+*.tmp
+*.log
+output.txt
+
+# Conda
+.conda/
+
+# Jupyter
+.ipynb_checkpoints/

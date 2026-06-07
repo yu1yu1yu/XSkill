@@ -1,49 +1,47 @@
 #!/bin/bash
 
-API_KEY_1=""
-
-API_KEY_2=""
+API_KEY="sk-cjorl3wux97sx6si7y6tasg6fh3ey38h9x1kb4ifz618kki4"
 
 # ============================================================================
 # Reasoning Model
 # ============================================================================
 
-export REASONING_MODEL_NAME=""
+export REASONING_MODEL_NAME="mimo-v2.5"
 
-export REASONING_API_KEY=$API_KEY_1
-export REASONING_END_POINT=""
+export REASONING_API_KEY=$API_KEY
+export REASONING_END_POINT="https://api.xiaomimimo.com/v1/chat/completions"
 
 # Optional: Fallback API for round-robin polling
-export REASONING_API_KEY_2=$API_KEY_2
-export REASONING_END_POINT_2=""
+export REASONING_API_KEY_2=$API_KEY
+export REASONING_END_POINT_2="https://api.xiaomimimo.com/v1/chat/completions"
 
 # ============================================================================
 # Verifier Model
 # ============================================================================
-export VERIFIER_MODEL_NAME=""
-export VERIFIER_API_KEY=$API_KEY_2
-export VERIFIER_END_POINT=""
+export VERIFIER_MODEL_NAME="mimo-v2.5"
+export VERIFIER_API_KEY=$API_KEY
+export VERIFIER_END_POINT="https://api.xiaomimimo.com/v1"
 
 # ============================================================================
 # Experience Model
 # ============================================================================
-export EXPERIENCE_MODEL_NAME=""
+export EXPERIENCE_MODEL_NAME="mimo-v2.5"
 
-export EXPERIENCE_API_KEY=$API_KEY_2
-export EXPERIENCE_END_POINT=""
+export EXPERIENCE_API_KEY=$API_KEY
+export EXPERIENCE_END_POINT="https://api.xiaomimimo.com/v1/chat/completions"
 
 # Optional: Fallback API for experience generation
-export EXPERIENCE_EMBEDDING_MODEL="text-embedding-3-small"
-export EXPERIENCE_API_KEY_2=$API_KEY_1
-export EXPERIENCE_END_POINT_2=""
+export EXPERIENCE_EMBEDDING_MODEL="text-embedding-v4"
+export EXPERIENCE_API_KEY_2=$API_KEY
+export EXPERIENCE_END_POINT_2="https://api.xiaomimimo.com/v1/chat/completions"
 
-export EXPERIENCE_EMBEDDING_API_KEY=$API_KEY_2
-export EXPERIENCE_EMBEDDING_ENDPOINT="" 
+export EXPERIENCE_EMBEDDING_API_KEY="sk-c92082ed652145c3a1f1c77f9ef26994"
+export EXPERIENCE_EMBEDDING_ENDPOINT="https://dashscope.aliyuncs.com/compatible-mode/v1"
 
 # ============================================================================
 # Function Calling Configuration
 # ============================================================================
-export SERPAPI_KEY=""
+export SERPAPI_KEY="19bb064fc62c3c552c249a0bf48100d227c7ce92"
 export JINA_API_KEY=""
 
 export ENABLE_FUNCTION_CALLING="true"

@@ -96,28 +96,33 @@ Before running, you must fill in **two** configuration files.
 Open `eval/run_api_exskill.sh` and set the following variables:
 
 ```bash
+API_KEY=""
+
 # ── Reasoning Model (the main agent) ──────────────────────────────────────
-export REASONING_MODEL_NAME=""
-export REASONING_API_KEY=$API_KEY_1
+export REASONING_MODEL_NAME="mimo-v2.5-pro"
+export REASONING_API_KEY=$API_KEY
 export REASONING_END_POINT=""       # OpenAI-compatible endpoint URL
 
-# Optional: second API key for round-robin fallback
-export REASONING_API_KEY_2=$API_KEY_2
+# Optional: Fallback API for round-robin polling
+export REASONING_API_KEY_2=$API_KEY
 export REASONING_END_POINT_2=""
 
 # ── Verifier Model (LLM-as-judge for scoring) ─────────────────────────────
-export VERIFIER_MODEL_NAME=""
-export VERIFIER_API_KEY=$API_KEY_2
+export VERIFIER_MODEL_NAME="mimo-v2.5-pro"
+export VERIFIER_API_KEY=$API_KEY
 export VERIFIER_END_POINT=""
 
 # ── Experience Model (experience generation & skill building) ──────────────
-export EXPERIENCE_MODEL_NAME=""
-export EXPERIENCE_API_KEY=$API_KEY_2
+export EXPERIENCE_MODEL_NAME="mimo-v2.5-pro"
+export EXPERIENCE_API_KEY=$API_KEY
 export EXPERIENCE_END_POINT=""
 
-# Embedding model for experience retrieval (OpenAI-compatible)
+# Optional: Fallback API for experience generation
 export EXPERIENCE_EMBEDDING_MODEL="text-embedding-3-small"
-export EXPERIENCE_EMBEDDING_API_KEY=$API_KEY_2
+export EXPERIENCE_API_KEY_2=$API_KEY
+export EXPERIENCE_END_POINT_2=""
+
+export EXPERIENCE_EMBEDDING_API_KEY=$API_KEY
 export EXPERIENCE_EMBEDDING_ENDPOINT=""
 
 # ── External Tool API Keys ─────────────────────────────────────────────────
@@ -126,6 +131,7 @@ export JINA_API_KEY=""              # Required for visit tool
 ```
 
 > All models must expose an **OpenAI-compatible chat completion API**. The embedding endpoint must support the `/v1/embeddings` interface.
+> Fill in `API_KEY` with your API key, and set the `*_END_POINT` variables to your OpenAI-compatible endpoint URL.
 
 ### 2. `eval/configs/tool_configs.yaml` — Per-Tool Runtime Settings
 
