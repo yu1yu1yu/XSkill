@@ -27,3 +27,6 @@ output.txt
 
 # Jupyter
 .ipynb_checkpoints/
+
+
+test_data.json

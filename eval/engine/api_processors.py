@@ -291,7 +291,7 @@ def _run_greedy_loop(current_node, model_caller, args, sampling_params, question
     
     for turn in range(args.max_turns):
         # Check termination conditions
-        if len(current_node.image_map) >= args.max_images:
+        if args.max_images > 0 and len(current_node.image_map) >= args.max_images:
             current_node.mark_final("Error: Reached max image limit.")
             break
         

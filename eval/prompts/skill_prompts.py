@@ -6,46 +6,42 @@ GENERATE_SKILL_PROMPT = """You are a skilled AI agent architect. Analyze the tra
 1. **Learn from Success and Failure**: Compare the trajectory with the ground truth.
    - From successful patterns: Extract the effective workflows and tool sequences.
    - From failed attempts or near-misses: Note what went wrong and why - these lessons are often more valuable.
-2. **Keep It General**: Use placeholders like `[TARGET]`, `[QUERY]` instead of specific values. The skill should apply to similar problems, not just this one.
+2. **Be Specific and Concrete**: Use real examples from the trajectory. Do NOT use vague placeholders like [TARGET] or [QUERY]. Include actual code, actual patterns, actual reasoning steps.
 3. **Capture Executable Knowledge**: When the trajectory includes effective code, extract the core logic as a reusable template. Good code templates are worth more than paragraphs of description.
 4. **Brevity Matters**: Aim for ~600 words. Focus on what's actionable.
+5. **Q&A Oriented**: Structure knowledge as question-answer patterns. For each type of question, describe the concrete analysis steps and expected answer format.
 
 ### Output Structure:
 ```
 ---
 name: [SkillName]
 description: |
-  [Clear, concise description of what this skill does and when to use it. 1-2 sentences focusing on the core purpose and benefits.]
+  [Clear, concise description of what this skill does and when to use it. 1-2 sentences.]
 version: 1.0.0
 ---
 
 # [Skill Title]
 
-## When to Use
-- **Task patterns**: [what kinds of questions or requests]
-- **Visual signals**: [what the image might contain]
+## Question Patterns
+- **Pattern**: [Describe the type of question this skill handles]
+  - **Answer Strategy**: [How to arrive at the answer]
+  - **Key Indicators**: [What to look for in the data]
 
-## Strategy Overview
-[1-2 sentences on the core approach]
-
-## Workflow
-1. **[Phase Name]**: [Action and rationale]
-2. **[Phase Name]**: [Action and rationale]
+## Analysis Workflow
+1. **[Step Name]**: [Concrete action with specific code or method]
+2. **[Step Name]**: [Concrete action with specific code or method]
 3. ...
 
-## Tool Templates
-(Include only if the trajectory contained useful code or query patterns)
+## Code Templates
+(Include only if the trajectory contained useful code)
 
-- **[Tool] - [Purpose]**:
-  ```python
-  # [Brief comment]
-  [code with placeholders]
-  ```
+```python
+# [Purpose - describe what this code does]
+[actual working code from the trajectory]
+```
 
-- **Query Pattern**: `"[pattern with placeholders]"`
-
-## Watch Out For
-- [Common mistake or trap from the trajectory]
+## Common Pitfalls
+- [Specific mistake observed in the trajectory and how to avoid it]
 ```
 
 ### Input:
@@ -70,18 +66,17 @@ For each part of the new skill, ask:
 - **Is this part better?** → Rewrite the existing version
 - **Is this part redundant or too specific?** → Delete it
 - **Is this part complementary?** → Merge into a more general form
-- **Is this part genuinely different?** → Add as a variant workflow (but consolidate if possible)
+- **Is this part genuinely different?** → Add as a new pattern
 
 ### Quality Guidelines:
-- Preserve concrete, reusable code templates and tool patterns
-- Delete overly specific examples and cases that don't apply to similar problems
-- Consolidate similar trigger phrases
+- Preserve concrete code templates and specific patterns
+- Keep question-answer patterns that describe concrete analysis steps
+- Delete vague placeholders or overly generic templates
 - If workflows differ only in minor details, merge them into one with noted variations
 
 ### Length Budget:
 - Target: ~1000 words
-- If growing too long: merge similar workflows, trim verbose explanations
-- Maximum 4 variant workflows - if you have more, they likely can be consolidated
+- If growing too long: merge similar patterns, trim verbose explanations
 
 ### Input:
 <existing_skill>
@@ -95,7 +90,7 @@ For each part of the new skill, ask:
 Output ONLY the merged SKILL.md starting with `---`. No preamble."""
 
 
-SKILL_REFINE_PROMPT = """You are a skill document architect. Refine the SKILL.md to remove redundancy, generalize specific cases, and improve structure.
+SKILL_REFINE_PROMPT = """You are a skill document architect. Refine the SKILL.md to remove redundancy and improve structure while keeping concrete, actionable content.
 
 ### Current Stats:
 - Word count: {word_count}
@@ -107,34 +102,29 @@ SKILL_REFINE_PROMPT = """You are a skill document architect. Refine the SKILL.md
    - Eliminate repeated explanations that appear in multiple places
    - Consolidate overlapping concepts into single, clearer statements
 
-2. **Avoid Too Specific Cases**:
-   - Replace overly specific examples with generalizable patterns
-   - Convert hardcoded values to placeholders (e.g., `[TARGET]`, `[QUERY]`)
-   - Delete task-specific details or specific cases that don't apply to similar problems
+2. **Keep Concrete Content**:
+   - Preserve specific code templates, patterns, and examples
+   - Keep question-answer patterns that describe concrete analysis steps
+   - Do NOT convert specific examples into vague placeholders
 
 3. **Logical Consolidation**:
-   - Merge workflows that share substantial overlap into variants
-   - Extract common preliminary steps into dedicated sections
-   - Group related tool templates and query patterns together
+   - Merge workflows that share substantial overlap
+   - Group related code templates together
    - Consolidate similar pitfalls into broader categories
 
 4. **Format Optimization**:
    - Ensure consistent structure and formatting throughout
-   - Improve section hierarchy and logical flow
    - Make workflows easier to scan (clear steps, consistent formatting)
-   - Organize content from general principles → specific techniques
 
 5. **Content Quality**:
    - Keep description concise and focused on core purpose
    - Ensure all content is actionable and reusable
    - Remove verbose explanations that don't add value
-   - Maintain the most essential and distinctive elements
 
 ### Principles:
-- Prioritize generalizability over specificity
-- Keep what enables reuse across similar problems
-- Remove what only applies to one particular case
-- Maintain clarity and actionability
+- Prioritize actionability over generalizability
+- Keep concrete patterns that can be directly applied
+- Maintain clarity and specificity
 
 Output ONLY the refined SKILL.md starting with `---`. No preamble.
 

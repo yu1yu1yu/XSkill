@@ -487,7 +487,12 @@ def main(args):
         args.tool_configs = {}
 
     # Load data
-    if args.input_file.endswith('.jsonl'):
+    if getattr(args, 'text_mode', False):
+        # Text-only mode: use text_data_utils to preprocess structured JSON
+        from utils.text_data_utils import load_text_data
+        data = load_text_data(args.input_file)
+        print(f"[Text Mode] Loaded and preprocessed {len(data)} samples.")
+    elif args.input_file.endswith('.jsonl'):
         with open(args.input_file, 'r', encoding='utf-8') as f:
             data = [json.loads(line) for line in f]
     else:
@@ -793,7 +798,8 @@ def main(args):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="API-based inference script.")
     parser.add_argument("--input-file", type=str, required=True, help="Path to the input data file.")
-    parser.add_argument("--image-folder", type=str, required=True, help="Path to the folder containing images.")
+    parser.add_argument("--image-folder", type=str, default="", help="Path to the folder containing images.")
+    parser.add_argument("--text-mode", action='store_true', help="Text-only mode: no images, structured JSON input.")
     parser.add_argument("--output-dir", type=str, required=True, help="Directory to save the output results.")
     parser.add_argument("--skip-completed", action='store_true', 
                        help="Skip samples that are already completed (have traj.jsonl with turn_idx and metrics.json).")
@@ -818,8 +824,8 @@ if __name__ == "__main__":
     # Prompt Arguments
     parser.add_argument("--inference-prompts-path", type=str, default="eval/prompts/inference_prompts.yaml", 
                        help="Path to the inference prompts YAML file.")
-    parser.add_argument("--system-prompt-key", type=str, default="multi_tool_agent_search", 
-                       choices=['direct_cot', 'agent_zoom', 'multi_tool_agent', 'multi_tool_agent_search', 'multi_tool_agent_code'], 
+    parser.add_argument("--system-prompt-key", type=str, default="multi_tool_agent_search",
+                       choices=['direct_cot', 'agent_zoom', 'multi_tool_agent', 'multi_tool_agent_search', 'multi_tool_agent_code', 'text_agent'],
                        help="The key for the system prompt to use from the inference prompts YAML file.")
     
     # Tool Arguments
